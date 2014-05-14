@@ -1,2 +1,2 @@
-* [Gobby](Gobby)
+* [Gobby](Home)
 * [Download](Download)
