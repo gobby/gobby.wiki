@@ -16,3 +16,10 @@ Gobby is a multi-platform collaborative text editor. It allows multiple users to
 * Encrypted data transfer including perfect forward secrecy (PFS)
 * Sessions can be password-protected
 * Licensed under GPLv2+
+
+# Reporting Bugs
+
+Please report bugs in Gobby or libinfinity as an issue on github:
+
+* [Gobby Issue Tracker](https://github.com/gobby/gobby/issues)
+* [Libinfinity Issue Tracker](https://github.com/gobby/gobby/issues)
