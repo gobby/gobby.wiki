@@ -15,4 +15,5 @@ Gobby is a multi-platform collaborative text editor. It allows multiple users to
 * Zeroconf support (Linux-only at the moment)
 * Encrypted data transfer including perfect forward secrecy (PFS)
 * Sessions can be password-protected
-* Licensed under GPLv2+
+* Sophisticated access control with Access Control Lists (ACLs)
+* Licensed under GPLv2+ and ISC
