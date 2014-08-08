@@ -35,6 +35,16 @@ Below is an example of a simple infinoted configuration file.
 
 ## Command Line Parameters
 
+All configuration options mentioned above can also be given on the command line. In that case they override the values read from the configuration files. In addition, the following command line parameters are available:
+
+* *--config-file*: Specifies an alternative configuration file to load.
+* *--create-key*: Create a new 4096-bit RSA private key, and store it at the path given by the `key-file` setting.
+* *--create-certificate*: Create a new self-signed certificate that is valid for one year and signed with the key given in `key-file` (possibly newly created, if `create-key` is also given). The certificate is stored at the path given by the `certificate-file` setting.
+* *--plugin-parameter*: Override a parameter of a plugin. This option can be given multiple times to override more than one parameter. The syntax is `plugin:key:value`, where plugin is the name of the plugin for which to override a parameter, `key` is the name of the parameter to override and `value` is the new value for the parameter. See the _Plugin Infrastructure_ section below for more details on plugins.
+* *--daemonize*, *-d*: Run the server in the background.
+* *--kill-daemon*, *-D*: Kill a running daemon and exit.
+* *--version*, *-v*: Print version information and exit.
+
 ## Secure Connections
 
 ## Plugin Infrastructure
@@ -42,5 +52,7 @@ Below is an example of a simple infinoted configuration file.
 TODO: Put a link here to a page describing how to set up client certificate authentication.
 
 ## Available Plugins
+
+TODO: Just a list, with links to subpages that explain the actual plugins.
 
 TODO: Put a link here to the description of how to develop plugins.
