@@ -53,10 +53,25 @@ While the certificate can be public, the corresponding private key should be kep
 
 ## Plugin Infrastructure
 
-TODO: Put a link here to a page describing how to set up client certificate authentication.
+The infinoted server can be extended with additional functionality provided by plugins. The `plugins` configuration option (see above) specifies what plugins are loaded. Plugins can have additional options that steer their behavior. Options for plugins are provided in an additional section in the configuration file which has the name of the corresponding plugin. An example is given in the following:
+
+    [infinoted]
+    key-file=/home/ck/infinoted-key.pem
+    certificate-file=/home/ck/infinoted-cert.pem
+    security-policy=require-tls
+    plugins=autosave;certificate-auth
+
+    [autosave]
+    interval=10
+
+    [record]
+    ca-list=/home/ck/infinoted-cert.pem
+    accept-unauthenticated-clients=false
+
+Below is a list of available plugins with links to a description and available options. Instructions for developers how to create their own infinoted plugins can be found at [this page](../InfinotedPluginDevelopment).
 
 ## Available Plugins
 
 TODO: Just a list, with links to subpages that explain the actual plugins.
 
-TODO: Put a link here to the description of how to develop plugins.
+TODO: The certificate-auth plugin should explain how to set it up properly.
