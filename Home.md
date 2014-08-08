@@ -18,3 +18,7 @@ Gobby is a multi-platform collaborative text editor. It allows multiple users to
 * Sophisticated access control with Access Control Lists (ACLs)
 * A highly configurable [dedicated server](Dedicated Server)
 * Licensed under GPLv2+ and ISC
+
+== Getting Started
+
+TODO: Some notes about local connectivity with selfhosting/avahi, gobby.0x539.de, infinoted.
