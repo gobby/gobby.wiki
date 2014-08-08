@@ -22,7 +22,7 @@ The location of the configuration file can also be overridden with the `--config
 * *certificate-file*: Specifies the path to the server certificate. Can be the same as `key-file` if the key and certificate are present in the same file.
 * *certificate-chain*: If the certificate file does not contain the chain to the root CA certificate, then this option can be used to specify another file that contains the rest of the certificate chain.
 * *port*: The TCP port number to listen on for incoming connections. The default is port 6523.
-* *security-policy*: This setting can take one of the three values _no-tls_, _allow-tls_ or _require-tls_. If _no-tls_ is used, the `key-file`, `certificate-file`, and `certificate-chain` options are ignored and the server accepts only unsecured connections. If `allow-tls` or `require-tls` are used, then `key-file` and `certificate-file` must be set to point to the certificate to use for secure connections. While `allow-tls` still allows clients to make an unsecure connection, the `require-tls` option enforces the use of Transport Layer Security (TLS) for all connections. If TLS is enabled, infinoted automatically uses Perfect Forward Secrecy (PFS) as well. See the section _Secure Connections_ below for more details on how to set up infinoted for secure connections.
+* *security-policy*: This setting can take one of the three values _no-tls_, _allow-tls_ or _require-tls_. If _no-tls_ is used, the `key-file`, `certificate-file`, and `certificate-chain` options are ignored and the server accepts only unsecured connections. If `allow-tls` or `require-tls` are used, then `key-file` and `certificate-file` must be set to point to the certificate to use for secure connections. While `allow-tls` still allows clients to make an unsecure connection, the `require-tls` option enforces the use of Transport Layer Security (TLS) for all connections. If TLS is enabled, infinoted automatically uses Perfect Forward Secrecy (PFS) as well. See the section _[Secure Connections](#secure-connections)_ below for more details on how to set up infinoted for secure connections.
 * *root-directory*: Points to a directory in which the infinoted server stores the directory tree. The directory is created if it does not exist. When the server is stopped, it makes sure that all documents are stored in this directory, so that when it is started again all data is available in the same state in which it was when the server was shut down. The format in which the files are saved is a custom XML format which not only stores the plain document text but also which user wrote what parts of the text. The default value is `$HOME/.infinote`.
 * *plugins*: A semicolon-separated list of additional plugins to load. The infinoted package ships with a number of additional plugins, and it also supports third-party plugins which enhance the server functionality. The plugin infrastructure is discussed the section _Plugin Infrastructure_ below in more detail. The default value is `note-text`, which loads one plugin called _note-text_ that is responsible for handling text documents. When this value is changed to load additional plugins, the _note-text_ plugin should always be included in the list of plugins.
 
@@ -59,12 +59,12 @@ The infinoted server can be extended with additional functionality provided by p
     key-file=/home/ck/infinoted-key.pem
     certificate-file=/home/ck/infinoted-cert.pem
     security-policy=require-tls
-    plugins=autosave;certificate-auth
+    plugins=note-text;autosave;certificate-auth
 
     [autosave]
     interval=10
 
-    [record]
+    [certificate-auth]
     ca-list=/home/ck/infinoted-cert.pem
     accept-unauthenticated-clients=false
 
@@ -72,6 +72,16 @@ Below is a list of available plugins with links to a description and available o
 
 ## Available Plugins
 
-TODO: Just a list, with links to subpages that explain the actual plugins.
+The following plugins ship with the core infinoted distribution.
 
-TODO: The certificate-auth plugin should explain how to set it up properly.
+* *[autosave](../PluginAutosave)*: Save the douments periodically to the server's `root-directory`.
+* *[certificate-auth](../PluginCertificateAuth)*: Allow client to authenticate themselves with client certificates.
+* *[directory-sync](../PluginDirectorySync)*: Periodically save a copy of the document tree in plain text format.
+* *[document-stream](../PluginDocumentStream)*: Provide a simple API to text and chat documents via unix domain sockets.
+* *[linekeeper](../PluginLinekeeper)*: Make sure there is always a fixed number of newlines at the end of the document.
+* *[logging](../PluginLogging)*: Enable logging of additional events.
+* *[note-chat](../PluginNoteChat)*: Add support for chat documents in the directory tree.
+* *[note-text](../PluginNoteText)*: Add support for text documents in the directory tree (default).
+* *[record](../PluginRecord)*: Save recordings of text sessions as they happen, for later playback and debugging.
+* *[traffic-logging](../PluginTrafficLogging)*: Write out all ingoing and outgoing traffic in unencrypted format, for debugging.
+* *[transformation-protection](../PluginTransformationProtection)*: Protect the server from malicious client requests or extremly lagging clients.
