@@ -78,7 +78,7 @@ Below is a list of available plugins with links to a description and available o
 The following plugins ship with the core infinoted distribution.
 
 * *[autosave](PluginAutosave)*: Save the douments periodically to the server's `root-directory`.
-* *[certificate-auth](PluginCertificateAuth)*: Allow client to authenticate themselves with client certificates.
+* *[certificate-auth](PluginCertificateAuth)*: Allow clients to authenticate themselves with client certificates.
 * *[directory-sync](PluginDirectorySync)*: Periodically save a copy of the document tree in plain text format.
 * *[document-stream](PluginDocumentStream)*: Provide a simple API to text and chat documents via unix domain sockets.
 * *[linekeeper](PluginLinekeeper)*: Make sure there is always a fixed number of newlines at the end of the document.
