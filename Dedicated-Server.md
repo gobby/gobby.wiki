@@ -13,7 +13,7 @@ The infinoted server reads its configuration from a configuration file. The conf
 
 If there exist valid files at more than one locations, then settings in a file further down the list overwrite the corresponding option from a previously loaded file. On Windows, the location for the configuration files are
 
-* %APPDATA%/infinoted.conf
+* `%APPDATA%/infinoted.conf`
 
 The location of the configuration file can also be overridden with the `--config-file` command-line parameter. The format of the configuration file is known as [GKeyFile](http://library.gnome.org/devel/glib/unstable/glib-Key-value-file-parser.html#glib-Key-value-file-parser.description) format, which is very similar to `.ini` files on Windows. The main program options must be given in the `[infinoted]` group. All these options can also be overriden by command line argument with the same name. The following settings are recognized by infinoted:
 
@@ -46,6 +46,10 @@ All configuration options mentioned above can also be given on the command line.
 * *--version*, *-v*: Print version information and exit.
 
 ## Secure Connections
+
+It is recommended to always use connections secured with Transport Layer Security (TLS), i.e. set the `security-policy` setting to _require-tls_. There is no significant drawback in doing so, and all compatible Gobby versions support it. In order to use TLS, a private key and a certificate are needed. If your server does not already have a certificate, or if you want to use the server on your local machine, infinoted can create a simple self-signed certificate automatically. For this to happen, set the `key-file` and `certificate-file` options to the location where the private key and the certificate should be stored. Then, run `infinoted-0.6 --create-key --create-certificate` to create the private key and certificate. You can then press Ctrl+C to exit infinoted, and run it without the `--create-key` and `--create-certificate` options the next time.
+
+While the certificate can be public, the corresponding private key should be kept secret and not be accessible by other persons. Gobby users will have to accept the self-signed certificate the first time they connect to the server (in a similar way as when connecting with SSH for the first time). Subsequent connections work without user interaction. A warning message will be shown to users when a server at the same address shows a different certificate and the first certificate has not yet expired.
 
 ## Plugin Infrastructure
 
