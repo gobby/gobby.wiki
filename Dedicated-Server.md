@@ -69,6 +69,8 @@ The infinoted server can be extended with additional functionality provided by p
     ca-list=/home/ck/infinoted-cert.pem
     accept-unauthenticated-clients=false
 
+Plugin options can be overridden on the command line with the `--plugin-parameter` option. One example would be `--plugin-parameter=autosave:interval:20` to set the autosave interval to 20 seconds, overriding the value `10` from the above configuration file.
+
 Below is a list of available plugins with links to a description and available options. Instructions for developers how to create their own infinoted plugins can be found at [this page](InfinotedPluginDevelopment).
 
 ## Available Plugins
