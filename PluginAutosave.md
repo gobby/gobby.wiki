@@ -16,4 +16,4 @@ Makes sure that modifications to documents are stored every 10s into the server'
 
 ## Other Plugins
 
-Back to the [list of infinoted plugins](Dedicated-Server#available-plugins)
+Back to the [list of infinoted plugins](Dedicated-Server#available-plugins).
