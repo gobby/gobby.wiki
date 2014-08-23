@@ -1,6 +1,6 @@
 # Download
 
-The current version of gobby is 0.5.0.
+The current version of gobby is 0.5.0. It is compatible with version 0.4.94.
 
 ## Binary Distributions
 
