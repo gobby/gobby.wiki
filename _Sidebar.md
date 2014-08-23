@@ -1,4 +1,6 @@
 * [Gobby](Home)
 * [Download](Download)
+* [Development](Development)
+* [Dedicated Server](Dedicated Server)
 * [Mailing Lists](Mailing Lists)
 * [Bug Reports](Bug Reports)
