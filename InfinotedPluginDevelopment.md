@@ -6,7 +6,7 @@ It is possible to develop third-party plugins for infinoted. Infinoted plugins n
 
 Infinoted plugins need to link against `libinfinoted-plugin-manager-0.6`, which ships with [libinfinity](https://github.com/gobby/libinfinity). This is a small library which provides access to the state of the infinoted server to plugins.
 
-Every plugin needs to export a symbol called `INFINOTED_PLUGIN`, of type `[InfinotedPlugin](todo)`. The `InfinotedPlugin` is declared in `infinoted/infinoted-plugin-manager.h`, and contains basic information about the plugin, such as its name and its entry point. Below is how the structure looks like, and a description for each field.
+Every plugin needs to export a symbol called `INFINOTED_PLUGIN`, of type `[InfinotedPlugin](http://infinote.0x539.de/libinfinity/API/libinfinoted-plugin-manager/InfinotedPluginManager.html#InfinotedPlugin)`. The `InfinotedPlugin` is declared in `infinoted/infinoted-plugin-manager.h`, and contains basic information about the plugin, such as its name and its entry point. Below is how the structure looks like, and a description for each field.
 
     struct _InfinotedPlugin {
       const gchar* name;
@@ -62,7 +62,7 @@ The meaning of these fields in detail:
    * **on_session_added**: This function is called when a new session becomes active on the server, and also for all active sessions at the time the plugin is loaded.
    * **on_session_removed**: This function is called when a session becomes inactive on the server and is removed from RAM, and for all active sessions at the time the plugin is unloaded.
 
-Note that the connection-specific and session-specific data and callbacks could also be implemented without being part of the plugin infrastructure. The plugin would just have to install appropriate signal handlers to signals of the [`InfdDirectory`](todo) object. However, since most plugins need at such functionality, it is handled centrally by the plugin manager. Below is an example of how this structure can look like in an actual infinoted plugin:
+Note that the connection-specific and session-specific data and callbacks could also be implemented without being part of the plugin infrastructure. The plugin would just have to install appropriate signal handlers to signals of the [`InfdDirectory`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfdDirectory.html) object. However, since most plugins need at such functionality, it is handled centrally by the plugin manager. Below is an example of how this structure can look like in an actual infinoted plugin:
 
     const InfinotedPlugin INFINOTED_PLUGIN = {
       "example",
@@ -83,7 +83,7 @@ Note that the connection-specific and session-specific data and callbacks could 
 
 ## Plugin options
 
-Options that can be provided to the plugin are declared with the `[InfinotedParameterInfo](todo)` structure. One such structure declares one parameter. An array of parameters is then given to the plugin in its `options` field. The `InfinotedParameterInfo` structure has the following fields:
+Options that can be provided to the plugin are declared with the `[InfinotedParameterInfo](http://infinote.0x539.de/libinfinity/API/libinfinoted-plugin-manager/libinfinoted-plugin-manager-06-infinoted-parameter.html#InfinotedParameterInfo)` structure. One such structure declares one parameter. An array of parameters is then given to the plugin in its `options` field. The `InfinotedParameterInfo` structure has the following fields:
 
     struct _InfinotedParameterInfo {
       const char* name;
@@ -143,7 +143,7 @@ Conversion functions are used to convert the raw value read from the configurati
 * **infinoted_parameter_convert_port** (for `INFINOTED_PARAMETER_INTEGER` parameters): The input value is a pointer to a `gint`, and the output value is a pointer to a `guint`. Takes the input value as output value if it is between 1 and 65535. Otherwise, an error is generated. This should be used for parameters that represent TCP and UDP port numbers.
 * **infinoted_parameter_convert_nonnegative** (for `INFINOTED_PARAMETER_INTEGER` parameters): The input value is a pointer to a `gint`, and the output value is a pointer to a `guint`. Takes the input value as output value if it is greater or equal than 0. Otherwise, an error is generated.
 * **infinoted_parameter_convert_positive** (for `INFINOTED_PARAMETER_INTEGER` parameters): The input value is a pointer to a `gint`, and the output value is a pointer to a `guint`. Takes the input value as output value if it is greater than 0. Otherwise, an error is generated.
-* **infinoted_parameter_convert_security_policy** (for `INFINOTED_PARAMETER_STRING` parameters): The input value is a pointer to a `gchar*`, and the output value is a pointer to a [`InfXmppConnectionSecurityPolicy`](todo). The only allowed input values are "no-tls", "allow-tls" and "require-tls", and they map to the values `INF_XMPP_CONNECTION_SECURITY_ONLY_UNSECURED`, `INF_XMPP_CONNECTION_SECURITY_BOTH_PREFER_TLS`, and `INF_XMPP_CONNECTION_SECURITY_ONLY_TLS`, respectively.
+* **infinoted_parameter_convert_security_policy** (for `INFINOTED_PARAMETER_STRING` parameters): The input value is a pointer to a `gchar*`, and the output value is a pointer to a [`InfXmppConnectionSecurityPolicy`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfXmppConnection.html). The only allowed input values are "no-tls", "allow-tls" and "require-tls", and they map to the values `INF_XMPP_CONNECTION_SECURITY_ONLY_UNSECURED`, `INF_XMPP_CONNECTION_SECURITY_BOTH_PREFER_TLS`, and `INF_XMPP_CONNECTION_SECURITY_ONLY_TLS`, respectively.
 
 ## The plugin manager API
 
@@ -155,9 +155,9 @@ The [reference documentation](API-Documentation) for the available API is availa
 
 The libinfinity API is quite extensive, but at some places a bit counter-intuitive to use. In the following, a few tips are gathered together to get you started.
 
-* The primary server object is [`InfdDirectory`](todo), which represents the document tree of the server. However, most operations on it are performed using the API of the [`InfBrowser`](todo) interface, which `InfdDirectory` implements.
-* For navigating inside the directory, a [`InfBrowserIter`](todo) is used. Such an iterator points to a single item in the tree. The `iter` argument to the `on_session_added` and `on_session_removed` callbacks of a plugin represents the document which is being edited within the session.
-* From the directory, a session can be obtained for each document. In this case, a [`InfdSessionProxy`](todo) object is returned, which again implements the [`InfSessionProxy`](todo) interface. The `InfSessionProxy` can be used to join a user into the session, which is required before being able to make changes to it. The actual session object, [`InfSession`](todo), is obtained from the session proxy with this code:
+* The primary server object is [`InfdDirectory`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfdDirectory.html), which represents the document tree of the server. However, most operations on it are performed using the API of the [`InfBrowser`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfBrowser.html) interface, which `InfdDirectory` implements.
+* For navigating inside the directory, a [`InfBrowserIter`](infinote.0x539.de/libinfinity/API/libinfinity/libinfinity-06-InfBrowserIter.html) is used. Such an iterator points to a single item in the tree. The `iter` argument to the `on_session_added` and `on_session_removed` callbacks of a plugin represents the document which is being edited within the session.
+* From the directory, a session can be obtained for each document. In this case, a [`InfdSessionProxy`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfdSessionProxy.html) object is returned, which again implements the [`InfSessionProxy`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfSessionProxy.html) interface. The `InfSessionProxy` can be used to join a user into the session, which is required before being able to make changes to it. The actual session object, [`InfSession`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfSession.html), is obtained from the session proxy with this code:
 
     InfSession* session;
     g_object_get(G_OBJECT(proxy), "session", &session, NULL);
@@ -165,8 +165,8 @@ The libinfinity API is quite extensive, but at some places a bit counter-intuiti
     g_object_unref(session);
 
 * The `InfSession` object represents the editing session. It is used to send message between participants of the session.
-* The session object can be used to obtain the user table, with [`inf_session_get_user_table()`](todo), which allows to access the participants of the session, and be notified when users join or leave.
-* The session object can be used to obtain the buffer, with [`inf_session_get_buffer()`](todo), which, for text sessions, can be casted to [`InfTextBuffer`](todo), which allows to access the text of the document, and to be notified when the text changes.
+* The session object can be used to obtain the user table, with [`inf_session_get_user_table()`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfSession.html#inf-session-get-user-table), which allows to access the participants of the session, and be notified when users join or leave.
+* The session object can be used to obtain the buffer, with [`inf_session_get_buffer()`](http://infinote.0x539.de/libinfinity/API/libinfinity/InfSession.html#inf-session-get-buffer), which, for text sessions, can be cast to [`InfTextBuffer`](http://infinote.0x539.de/libinfinity/API/libinftext/libinftext-06-inf-text-buffer.html), which allows to access the text of the document, and to be notified when the text changes.
 
 ## An Example Plugin
 
