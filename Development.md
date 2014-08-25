@@ -21,6 +21,10 @@ See [API Documentation](API-Documentation) for an extensive reference-style docu
 
 Gobby is a GTK+-based application which on top of libinfinity implements a text editor application with support for collaborative editing. Since version 0.5.0, it is licensed under the ISC license.
 
+## Web Client
+
+While at the moment there is no web interface that is compatible to the infinote protocol, there is a JavaScript library, [jinfinote](https://github.com/sveith/jinfinote), which implements the concurrency control algorithm (adOPTed) in a compatible way. This is the part which is doing the actual "hard work". 
+
 ## Ideas for Future Development
 
 This is an ideas list of features that can be implemented in the future.
