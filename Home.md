@@ -23,4 +23,4 @@ In order to get started, connectivity between the computers that plan to collabo
 
 We are also running a publicly available "playground" server that you are free to use. It is available at `gobby.0x539.de`, which gobby can connect to.
 
-For more technical users, it is also an option to run their own [dedicated gobby server](Dedicated Server).
+More technical users might want to run their own [dedicated gobby server](Dedicated Server).
