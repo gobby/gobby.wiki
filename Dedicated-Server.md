@@ -13,7 +13,7 @@ The infinoted server reads its configuration from a configuration file. The conf
 
 If there exist valid files at more than one locations, then settings in a file further down the list overwrite the corresponding option from a previously loaded file. On Windows, the location for the configuration files are
 
-* `%APPDATA%/infinoted.conf`
+* `%LOCALAPPDATA%\infinoted.conf`
 
 The location of the configuration file can also be overridden with the `--config-file` command-line parameter. The format of the configuration file is known as [GKeyFile](http://library.gnome.org/devel/glib/unstable/glib-Key-value-file-parser.html#glib-Key-value-file-parser.description) format, which is very similar to `.ini` files on Windows. The main program options must be given in the `[infinoted]` group. All these options can also be overriden by command line argument with the same name. The following settings are recognized by infinoted:
 
@@ -77,7 +77,7 @@ Below is a list of available plugins with links to a description and available o
 
 The following plugins ship with the core infinoted distribution.
 
-* *[autosave](PluginAutosave)*: Save the douments periodically to the server's `root-directory`.
+* *[autosave](PluginAutosave)*: Save the documents periodically to the server's `root-directory`.
 * *[certificate-auth](PluginCertificateAuth)*: Allow clients to authenticate themselves with client certificates.
 * *[directory-sync](PluginDirectorySync)*: Periodically save a copy of the document tree in plain text format.
 * *[document-stream](PluginDocumentStream)*: Provide a simple API to text and chat documents via unix domain sockets.
