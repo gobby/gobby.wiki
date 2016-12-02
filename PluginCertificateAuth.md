@@ -20,7 +20,7 @@ Gobby itself has limited support for client-side certificates. When a server ask
 ## Example
 
     [certificate-auth]
-    ca-file=/home/ck/infinoted/ca-list.pem
+    ca-list=/home/ck/infinoted/ca-list.pem
     ca-key=/home/ck/infinoted/ca-key.pem
     super-user=/home/ck/superuser.pem
 
