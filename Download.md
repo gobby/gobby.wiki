@@ -20,7 +20,7 @@ Gobby runs on Mac OS X, however we cannot offer a pre-built package at the momen
 
 Source Code tarballs of tagged releases of libinfinity and Gobby can be obtained on [http://releases.0x539.de/libinfinity/](http://releases.0x539.de/libinfinity/) and [http://releases.0x539.de/gobby/](http://releases.0x539.de/gobby/), respectively.
 
-The most current versions are available [here](http://releases.0x539.de/libinfinity/libinfinity-0.6.7.tar.gz) (libinfinity 0.6.7) and [here](http://releases.0x539.de/gobby/gobby-0.5.0.tar.gz) (Gobby 0.5.0) for your convenience.
+The most current versions are available [here](http://releases.0x539.de/libinfinity/libinfinity-0.7.0.tar.gz) (libinfinity 0.7.0) and [here](http://releases.0x539.de/gobby/gobby-0.5.0.tar.gz) (Gobby 0.5.0) for your convenience.
 
 ## GPG Key
 
