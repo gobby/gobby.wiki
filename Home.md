@@ -21,4 +21,4 @@ Gobby is a multi-platform collaborative text editor. It allows multiple users to
 
 In order to get started, connectivity between the computers that plan to collaborate needs to be established. When they are in the same Wi-Fi network, Gobby usually lists the other computers running Gobby automatically on Linux. This feature is not available at the moment for Windows and Mac OS X. By pressing Ctrl+T or selecting the "Connect To Server" option in the menu, a connection can be made manually when the hostname or IP address of the other computer is known.
 
-More technical users might want to run their own [dedicated gobby server](Dedicated Server).
+More technical users might want to run their own  [dedicated gobby server](https://github.com/gobby/gobby/wiki/Dedicated-Server).
