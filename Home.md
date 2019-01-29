@@ -14,7 +14,7 @@ Gobby is a multi-platform collaborative text editor. It allows multiple users to
 * Encrypted data transfer including perfect forward secrecy (PFS)
 * Sessions can be password-protected
 * Sophisticated access control with Access Control Lists (ACLs)
-* A highly configurable [dedicated server](Dedicated Server)
+* A highly configurable [dedicated server](https://github.com/gobby/gobby/wiki/Dedicated-Server)
 * Licensed under GPLv2+ and ISC
 
 ## Getting Started
