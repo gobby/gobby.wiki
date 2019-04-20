@@ -14,7 +14,7 @@ Gobby is available on most Linux distributions. On Ubuntu install `gobby` for th
 
 ### Mac OS X
 
-Gobby runs on Mac OS X, however we cannot offer a pre-built package at the moment.
+Gobby runs on Mac OS X, however we cannot offer a pre-built package at the moment. You can easily install Gobby and required packages with brew.
 
 ## Source Code Tarballs
 
