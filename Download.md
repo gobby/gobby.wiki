@@ -10,7 +10,7 @@ An [Installer](http://releases.0x539.de/gobby/gobby-0.5.0.exe) is available. It 
 
 ### Linux
 
-Gobby is available on most Linux distributions. On Ubuntu install `gobby` for the text editor. On Debian use `gobby-infinote`. On both Ubuntu and Debian use `infinoted` for the dedicated server.
+Gobby is available on most Linux distributions. On Ubuntu and Debian install `gobby` for the text editor. On both Ubuntu and Debian use `infinoted` for the dedicated server.
 
 ### Mac OS X
 
