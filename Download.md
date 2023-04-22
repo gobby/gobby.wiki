@@ -1,12 +1,10 @@
 # Download
 
-The current version of gobby is 0.5.0. It is compatible with version 0.4.94.
-
 ## Binary Distributions
 
 ### Windows
 
-An [Installer](http://releases.0x539.de/gobby/gobby-0.5.0.exe) is available. It includes both the Gobby text editor and the [Infinoted](Dedicated-Server) dedicated server.
+You can find the installer on the [Releases](https://github.com/gobby/gobby/releases/) page. It includes both the Gobby text editor and the [Infinoted](Dedicated-Server) dedicated server.
 
 ### Linux
 
